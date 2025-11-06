@@ -1,0 +1,274 @@
+:root{
+	/*  Regensburg color palette */
+	--red: #c80c2f;        /* Main red color (Regensburg logo) */
+	--red-800: rgb(61, 61, 64);    /* Dunkeler red for hover */
+
+	--g100:#F3F5F8;       /* Page background */
+	--g200:#E9EDF2;       /* Table header background */
+	--g300:#D7DCE1;       /* Borders */
+	--g600:#6B6E72;
+	--g700:#58595B;
+	--g800:#3F4246;       /* Drawer background */
+	--g900:#1F2328;       /* Main text color */
+
+	--bg:var(--g100);     /* Default background */
+	--surface:#fff;       /* Card or content background */
+	--line:var(--g300);   /* Border lines */
+	--radius:12px;        /* Rounded corners */
+	--navbar-h:56px;      /* Navbar height */
+}
+
+/* Dunkel mode colors */
+[data-theme="Dunkel"]{
+	--bg:#0f1116;         /* Page background in Dunkel mode */
+	--surface:#2a2c33;    /* Card background in Dunkel mode */
+	--line:rgb(58,54,54); /* Borders in Dunkel mode */
+	--g900:#FAFAFA;       /* White text in Dunkel mode */
+}
+
+/*  Page base styles */
+html,body{height:100%}
+body{
+	margin:0;
+	background:var(--bg);
+	color:var(--g900);
+	font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/*  Top Navbar (red) */
+.navbar.rs-navbar{
+	background:var(--red)!important;
+	min-height:var(--navbar-h);
+	box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+.navbar .navbar-brand{
+	font-weight:700;
+	color:#fff;
+}
+
+/* Buttons inside the navbar */
+.rs-topbtn{
+	border-color:rgba(255,255,255,.85)!important;
+	color:#ffffff!important;
+}
+
+.rs-topbtn:focus{
+	box-shadow:0 0 0 .2rem rgba(255,255,255,.35)!important;
+
+}
+
+/* Page layout: full height minus navbar */
+.container-fluid>.row{min-height:calc(100vh - var(--navbar-h))}
+main{padding:18px}
+
+/* Sidebar (Desktop view) */
+.rs-sidebar{
+	background:var(--surface);
+	border-right:1px solid var(--line);
+	padding:12px;
+}
+.rs-sidebar .list-group{
+	display:flex;
+	flex-direction:column;
+	gap:8px;
+	margin:0;
+}
+.rs-sidebar .list-group-item{
+	border:0;
+	background:transparent;
+	padding:0;
+}
+
+/*  Sidebar links */
+.rs-link{
+	display:block;
+	padding:10px 12px;
+	border-radius:8px;
+	color:#3b3f44;
+	text-decoration:none;
+	font-weight:700;
+}
+.rs-link:hover{
+	background:#f4f6f9;
+	color:#111;
+}
+.rs-link.active{
+	background:#fdecee;
+	border:1px solid var(--red);
+	color:var(--red);
+}
+
+/* Sidebar (Dunkel mode version) */
+[data-theme="Dunkel"] .rs-sidebar{
+	background:#141824;
+	border-color:var(--line);
+}
+[data-theme="Dunkel"] .rs-link{color:#EAECEF}
+[data-theme="Dunkel"] .rs-link:hover{
+	background:#1c2130;
+	color:#fff;
+}
+[data-theme="Dunkel"] .rs-link.active{
+	background:rgba(255,72,90,.14);
+	border-color:#FF5C6C;
+	color:#fff;
+}
+
+/* Cards and Tables */
+.card.rs-card{
+	background:var(--surface);
+	border:1px solid var(--line);
+	border-radius:var(--radius);
+}
+.table thead th{
+	background:var(--g200)!important;
+}
+[data-theme="Dunkel"] .table thead th{
+	background:#23293a!important;
+	color:#fff;
+}
+
+/* Primary buttons (Save etc.) */
+.btn-primary{
+	background:var(--red);
+	border-color:var(--red);
+}
+.btn-primary:hover{
+	background:#000000;
+	border-color:#6B7280;
+}
+
+/* ⚫ Delete button (gray border only) */
+.btn-delete{
+	--c:#6B7280;
+	color:var(--c)!important;
+	border:1.6px solid var(--c)!important;
+	background:transparent!important;
+}
+.btn-delete:hover{
+	background: rgba(106, 146, 161, 0.25);
+}
+[data-theme="Dunkel"] .btn-delete:hover{
+	color: #ea5e5e !important;
+}
+
+/*  Text-only buttons  */
+.btn-link{
+	color:#3b3f44!important;
+}
+.btn-link:hover{
+	color:var(--red)!important;
+}
+
+/*  Drawer (mobile sidebar menu) */
+.rs-overlay{
+	position:fixed;
+	inset:0;
+	background:rgba(0,0,0,.45);
+	opacity:0;
+	pointer-events:none;
+	transition:.2s;
+	z-index:1040;
+}
+.rs-overlay.show{
+	opacity:1;
+	pointer-events:auto;
+}
+
+.rs-drawer{
+	position:fixed;
+	top:0;
+	left:0;
+	height:100vh;
+	width:84vw;
+	max-width:380px;
+	background:linear-gradient(#4a4d50,#3f4246);
+	color:#fff;
+	transform:translateX(-100%);
+	transition:transform .25s ease;
+	z-index:1050;
+	box-shadow:4px 0 24px rgba(0,0,0,.35);
+}
+.rs-drawer.show{transform:translateX(0)}
+
+/* Drawer header (title + close button) */
+.rs-drawer-header{
+	display:flex;
+	justify-content:space-between;
+	align-items:center;
+	padding:14px 16px;
+	border-bottom:1px solid rgba(255,255,255,.15);
+}
+
+/* Drawer close button */
+.rs-drawer-close{
+	border:0;
+	background:#fff;
+	color:#000;
+	border-radius:8px;
+	padding:6px 10px;
+}
+
+/* Drawer list items */
+.rs-drawer-list{
+	list-style:none;
+	margin:0;
+	padding:8px 0;
+}
+.rs-drawer-list li a{
+	display:flex;
+	align-items:center;
+	justify-content:space-between;
+	padding:14px 16px;
+	color:#fff;
+	text-decoration:none;
+	border-bottom:1px solid rgba(255,255,255,.12);
+}
+.rs-drawer-list li a:hover{
+	background:rgba(255,255,255,.08);
+}
+.rs-drawer-list li a::after{
+	content:"→";
+	opacity:.8;
+}
+
+/* ☰ Menu icon (burger) */
+#menuBtn.rs-burger{
+	font-size:20px;
+	line-height:1;
+	border: none !important;
+}
+#menuBtn.rs-topbtn:hover {
+	background: var(--red-800);
+	color: #fff !important;
+}
+
+/*  Responsive: hide sidebar on small screens */
+@media (max-width: 991.98px){
+	.rs-sidebar{display:none}
+	main{padding:16px}
+}
+
+/* Focus style (no blue outline) */
+.btn:focus,.btn:focus-visible{
+	box-shadow:0 0 0 .25rem rgba(196,0,24,.35)!important;
+}
+a:focus{
+	outline:2px dashed var(--red);
+}
+/* stronger .btn-outline-Hell */
+header .rs-topbtn{
+	background-color: var(--red) !important;
+	border-color: #fff !important;
+	color: #f4f7fa !important;
+}
+
+header .rs-topbtn:hover {
+	border-color: #6B7280 !important;
+	background: rgba(107, 110, 114, 0.74) !important;
+	color: #f3f1f4 !important;
+}
+[data-theme="Dunkel"] .form-label ,
+[data-theme="Dunkel"] .h6 {
+	color: #ffffff !important;
+}
